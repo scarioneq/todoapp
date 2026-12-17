@@ -127,7 +127,6 @@
                         <span class="font-normal">({{ $noSectionTasks->count() }})</span>
                     </h3>
 
-
                 </div>
 
                 <div data-kanban-col="" class="kanban-col space-y-2 p-2">
@@ -202,7 +201,6 @@
             <div class="flex items-center gap-2 mb-2 px-1">
                 <h2 class="text-sm font-medium" style="color: var(--c-muted)">Без категории</h2>
                 <span class="text-xs" style="color: var(--c-muted)">({{ $noSectionTasks->count() }})</span>
-
 
             </div>
 

@@ -189,7 +189,7 @@ class DatabaseSeeder extends Seeder
         ]);
         $done2->update(['completed_at' => $today->copy()->subDays(2)->addHours(5)]);
 
-        // Учётная запись без подтверждённой электронной почты (лимит — 5 проектов)
+
         $demo = User::factory()->unverified()->create([
             'name' => 'Новый пользователь',
             'email' => 'demo@example.com',

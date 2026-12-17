@@ -1,4 +1,3 @@
-# Этап 1: сборка статических ресурсов (Vite + Tailwind)
 FROM node:22-alpine AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -7,7 +6,6 @@ COPY resources ./resources
 COPY vite.config.js ./
 RUN npm run build
 
-# Этап 2: PHP-приложение
 FROM php:8.4-cli
 
 RUN apt-get update && apt-get install -y --no-install-recommends \

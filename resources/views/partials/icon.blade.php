@@ -1,5 +1,4 @@
 @php
-    // Простые stroke-иконки в стиле heroicons (24x24, viewBox)
     $icons = [
         'menu' => '<path d="M4 7h16M4 12h16M4 17h16"/>',
         'close' => '<path d="m6 6 12 12M18 6 6 18"/>',
