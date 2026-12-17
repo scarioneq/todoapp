@@ -17,10 +17,15 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
+        if (User::where('email', 'test@example.com')->exists()) {
+            return;
+        }
+
         $user = User::factory()->create([
             'name' => 'Тест Тестов',
             'email' => 'test@example.com',
             'password' => 'password',
+            'email_verified_at' => now(),
         ]);
 
         $work = Project::factory()->create([
@@ -183,5 +188,37 @@ class DatabaseSeeder extends Seeder
             'priority' => 3,
         ]);
         $done2->update(['completed_at' => $today->copy()->subDays(2)->addHours(5)]);
+
+        // Учётная запись без подтверждённой электронной почты (лимит — 5 проектов)
+        $demo = User::factory()->unverified()->create([
+            'name' => 'Новый пользователь',
+            'email' => 'demo@example.com',
+            'password' => 'password',
+        ]);
+
+        $demoProject = Project::factory()->create([
+            'user_id' => $demo->id,
+            'name' => 'Личное',
+            'color' => 'green',
+            'position' => 1,
+        ]);
+
+        Task::factory()->create([
+            'user_id' => $demo->id,
+            'title' => 'Разобраться в интерфейсе системы',
+            'description' => 'Откройте разделы «Сегодня», «Входящие» и настройки оформления.',
+            'due_date' => $today,
+            'priority' => 2,
+            'position' => 1,
+        ]);
+
+        Task::factory()->create([
+            'user_id' => $demo->id,
+            'project_id' => $demoProject->id,
+            'title' => 'Создать первую задачу в проекте',
+            'description' => 'Нажмите кнопку добавления задачи внутри проекта.',
+            'due_date' => null,
+            'priority' => 3,
+        ]);
     }
 }
